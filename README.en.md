@@ -4,6 +4,49 @@
 
 ![Codex Game Studio Skill hero](assets/codex-gamestudio-skill-hero-real-pencil.png)
 
+<!-- showcase-start -->
+## Game Showcase
+
+These three games show the kind of production work this `$gamestudio` skill is designed to support: gameplay planning, UI/HUD design, asset planning, mission systems, QA, polish, and store-readiness checks. Each game is shown separately so visitors can understand the game type and the output surface clearly.
+
+### Taiwan Justice Street
+
+A Taiwan-themed street action game showcase. This type of project benefits from `$gamestudio` for character planning, level pacing, game feel, mission flow, and store-readiness review.
+
+- [Try it on Google Play](https://play.google.com/store/apps/details?id=com.dreamgame.taiwanjusticestreet&pcampaignid=web_share)
+- [Gameplay video](assets/showcase/taiwan-justice-street/gameplay.mp4)
+
+### Sequence Decipher
+
+A sci-fi battle, auto-combat, and character progression showcase. This type of project benefits from `$gamestudio` for battle loops, character panels, mission systems, chip inventory, numeric feedback, and long-running phase handoff.
+
+- [Try it on Google Play](https://play.google.com/store/apps/details?id=com.guangyuspace.sequencedecipher&pcampaignid=web_share)
+- [Gameplay video](assets/showcase/sequence-decipher/gameplay.mp4)
+
+<p>
+  <img src="assets/showcase/sequence-decipher/battle-start.png" width="170" alt="Sequence Decipher battle start">
+  <img src="assets/showcase/sequence-decipher/battle-combat.png" width="170" alt="Sequence Decipher battle combat">
+  <img src="assets/showcase/sequence-decipher/character-panel.png" width="170" alt="Sequence Decipher character panel">
+  <img src="assets/showcase/sequence-decipher/missions.png" width="170" alt="Sequence Decipher missions">
+  <img src="assets/showcase/sequence-decipher/chip-inventory.png" width="170" alt="Sequence Decipher chip inventory">
+</p>
+
+### Bonus Hoops
+
+A casual pachinko/basketball and multilingual UI showcase. This type of project benefits from `$gamestudio` for core-loop design, shop upgrades, pet skills, settings screens, localization, mobile layout, and QA checks.
+
+- [Try it on Google Play](https://play.google.com/store/apps/details?id=com.bearball.bonushoops&pcampaignid=web_share)
+- [Gameplay video](assets/showcase/bonus-hoops/gameplay.mp4)
+
+<p>
+  <img src="assets/showcase/bonus-hoops/shop.png" width="210" alt="Bonus Hoops shop">
+  <img src="assets/showcase/bonus-hoops/settings.png" width="210" alt="Bonus Hoops settings">
+</p>
+
+Questions, feedback, or progress updates: [@sequence_decipher on Threads](https://www.threads.com/@sequence_decipher)
+<!-- showcase-end -->
+
+
 A Codex skill for game-development work using a compact multi-discipline studio workflow.
 
 This skill helps Codex reason like a small game team when planning, building, testing, and polishing game projects. It is especially useful for Godot, Unity, Phaser, WebGL, 2D prototypes, gameplay systems, UI/HUD work, QA, game feel, and phase planning.

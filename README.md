@@ -4,6 +4,49 @@
 
 ![Codex 遊戲工作室技能介紹圖](assets/codex-gamestudio-skill-hero-real-pencil-zh.png)
 
+<!-- showcase-start -->
+## 實際遊戲展示
+
+以下三款是這個 `$gamestudio` skill 想展示的成果方向：Codex 可以協助你從玩法規劃、UI/HUD、素材需求、任務系統、QA、打磨到上架前檢查，把遊戲拆成可完成的階段。每款遊戲分開展示，讓你清楚看到不同類型的製作成果。
+
+### 台灣正義街
+
+街頭動作 / 台灣題材遊戲展示。這類專案適合用 `$gamestudio` 拆解角色、關卡節奏、操作手感、任務流程與商店上架檢查。
+
+- [Google Play 體驗](https://play.google.com/store/apps/details?id=com.dreamgame.taiwanjusticestreet&pcampaignid=web_share)
+- [Gameplay video](assets/showcase/taiwan-justice-street/gameplay.mp4)
+
+### Sequence Decipher
+
+科幻戰鬥 / 自動戰鬥 / 角色養成展示。這類專案適合用 `$gamestudio` 規劃戰鬥迴圈、角色面板、任務系統、晶片背包、數值回饋與長期 Phase 交接。
+
+- [Google Play 體驗](https://play.google.com/store/apps/details?id=com.guangyuspace.sequencedecipher&pcampaignid=web_share)
+- [Gameplay video](assets/showcase/sequence-decipher/gameplay.mp4)
+
+<p>
+  <img src="assets/showcase/sequence-decipher/battle-start.png" width="170" alt="Sequence Decipher battle start">
+  <img src="assets/showcase/sequence-decipher/battle-combat.png" width="170" alt="Sequence Decipher battle combat">
+  <img src="assets/showcase/sequence-decipher/character-panel.png" width="170" alt="Sequence Decipher character panel">
+  <img src="assets/showcase/sequence-decipher/missions.png" width="170" alt="Sequence Decipher missions">
+  <img src="assets/showcase/sequence-decipher/chip-inventory.png" width="170" alt="Sequence Decipher chip inventory">
+</p>
+
+### Bonus Hoops
+
+休閒彈珠 / 投籃 / 多語系 UI 展示。這類專案適合用 `$gamestudio` 規劃核心循環、商店升級、寵物技能、設定頁、多語系、行動裝置版面與 QA 檢查。
+
+- [Google Play 體驗](https://play.google.com/store/apps/details?id=com.bearball.bonushoops&pcampaignid=web_share)
+- [Gameplay video](assets/showcase/bonus-hoops/gameplay.mp4)
+
+<p>
+  <img src="assets/showcase/bonus-hoops/shop.png" width="210" alt="Bonus Hoops shop">
+  <img src="assets/showcase/bonus-hoops/settings.png" width="210" alt="Bonus Hoops settings">
+</p>
+
+有問題、想交流或想看更多進度，可以到 Threads 找我：[@sequence_decipher](https://www.threads.com/@sequence_decipher)
+<!-- showcase-end -->
+
+
 一個給 Codex 使用的遊戲開發 skill，讓 Codex 在規劃、製作、測試、打磨遊戲時，用「小型遊戲工作室」的方式思考。
 
 它特別適合 Godot、Unity、Phaser、WebGL、2D 原型、玩法系統、UI/HUD、QA、遊戲手感與 Phase 規劃。
