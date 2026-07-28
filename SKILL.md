@@ -1,6 +1,6 @@
 ---
 name: gamestudio
-description: Use as the default full-game workflow when Codex should plan, build, debug, polish, QA, or finish a game project in one conversation when feasible, especially Godot, Unity, Phaser, WebGL, 2D prototypes, gameplay systems, maps, sprites, animation sheets, asset integration, long-running phase handoff, or repeated bug investigation. Combines compact game-studio roles, minimal-solution discipline, 2D sprite/map asset routing, CODEX_HANDOFF.md continuity, and DEBUG_HANDOFF.md root-cause stop rules.
+description: Use as the default full-game workflow when Codex should plan, build, debug, polish, QA, or finish a game project in one conversation when feasible, especially Godot, Unity, Phaser, WebGL, 2D prototypes, gameplay systems, maps, sprites, animation sheets, mobile UI/HUD, menus, shops, inventories, accessibility, localization, release readiness, asset integration, long-running phase handoff, or repeated bug investigation. Combines compact game-studio roles, minimal-solution discipline, mobile game UI/UX quality gates, 2D sprite/map asset routing, CODEX_HANDOFF.md continuity, and DEBUG_HANDOFF.md root-cause stop rules.
 ---
 
 # Game Studio
@@ -18,6 +18,7 @@ This skill adapts the public `pamirtuna/gamestudio-subagents` game-development t
 7. For transparent extraction or chroma-key sprite workflows, request a solid green `#00FF00` background first. Use solid magenta `#FF00FF` only when green conflicts with the subject palette, vegetation/map art, edge cleanup, or the generated output fails green-key processing.
 8. For long-running projects, update project-local `CODEX_HANDOFF.md` after each completed task or phase.
 9. If the same error survives repeated fixes, stop editing code and create or update `DEBUG_HANDOFF.md` before any further code changes. Do not continue implementation until a root-cause hypothesis is testable.
+10. Before designing, changing, or reviewing mobile UI, load `references/ui-ux-audit.md`. New features must not increase permanent battle-screen information; consolidate, fold, or move secondary information when needed.
 
 ## Operating Model
 
@@ -30,7 +31,7 @@ Think like a compact game studio. Before acting, choose only the roles that matt
 - Game Feel Engineer: responsiveness, effects, timing, feedback, polish, performance
 - Sr Game Artist: art direction, visual language, asset needs, consistency
 - Technical Artist: shaders, particles, lighting, optimization, asset pipeline
-- UI/UX Designer: HUD, menus, mobile ergonomics, accessibility, responsive layout
+- Senior Game UI/UX Designer: mobile readability, HUD hierarchy, touch ergonomics, onboarding, retention risk, accessibility, responsive layout
 - QA: test plan, regression risks, edge cases, smoke tests, quality gates
 - Market Analyst: genre expectations, competitors, audience fit, platform norms
 - Data Scientist: metrics, telemetry, balancing signals, A/B or retention thinking
@@ -52,6 +53,16 @@ For implementation tasks, normally use this order:
 5. Run the most relevant available check, smoke test, or manual verification.
 6. Update `CODEX_HANDOFF.md` for substantial project work or when continuity is requested.
 7. End with what changed, what was verified, current risk, and the next safest task.
+
+## Mobile UI/UX Quality Gate
+
+Load `references/ui-ux-audit.md` whenever the task designs, changes, or reviews UI, HUD, menus, shops, or inventories; targets phones; mentions small text, clutter, or hard-to-tap controls; adds information to a screen; or prepares a game release/update.
+
+Treat readability as the first gate. Review a six-inch-phone experience, touch targets, visual hierarchy, information density, localization, safe areas, onboarding, retention, and store-review risk before visual polish. Do not solve overflow by shrinking text.
+
+For Godot UI work, inspect relevant `Control`, `Container`, anchor, offset, size flag, minimum size, and `Theme` ownership before editing. Preserve gameplay, save, and billing behavior. Run the target-resolution and language checks defined in the reference, then output its required audit report.
+
+Every new UI surface must pass this gate. If a new feature would add permanent battle HUD information, propose a fold, contextual reveal, detail page, or replacement for existing information before implementation.
 
 ## Mode Selection
 
@@ -103,6 +114,7 @@ When the same failure has already resisted multiple attempted fixes, read `refer
 - `references/templates.md`: reusable briefs, specs, handoff notes, debug handoff, and test templates
 - `references/handoff-debug.md`: `CODEX_HANDOFF.md` and `DEBUG_HANDOFF.md` protocols
 - `references/source-boundary.md`: attribution and publishing boundary
+- `references/ui-ux-audit.md`: mandatory mobile UI/HUD readability, touch, hierarchy, retention, Godot, and release audit
 
 ## Source Note
 

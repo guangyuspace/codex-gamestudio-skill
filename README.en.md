@@ -77,6 +77,21 @@ It also includes game asset routing rules:
 - maps, levels, battle backgrounds, tilemaps, parallax scenes, and collision zones use the map workflow
 - image generation that needs transparent extraction or chroma key should request solid green `#00FF00` first; use magenta `#FF00FF` only when green conflicts with the subject or cleanup fails
 
+## Mobile Game UI/UX Quality Gate
+
+`$gamestudio` now treats UI work as a senior mobile game UI/UX responsibility, not surface decoration. It must load `references/ui-ux-audit.md` for UI, HUD, menu, shop, inventory, phone-layout, small-text, clutter, hard-to-tap control, added-information, and pre-release tasks.
+
+The audit prioritizes:
+
+- type size, outline, line spacing, background interference, and CJK/English overflow on a six-inch phone
+- overloaded or duplicated HUD information that should be folded or moved to a detail view
+- first-glance hierarchy, touch targets, thumb reach, and accidental-tap risk
+- color contrast and excessive accent colors
+- first-30-second comprehension, desire to continue, and likely Google Play review complaints
+- Godot `Control`, `Container`, anchors, offsets, minimum sizes, and `Theme` ownership
+
+New features must not add permanent battle HUD information without first proposing consolidation, contextual reveal, folding, or a separate detail view. Every audit ends with a consistent UI Score, priority list, and release-validation result.
+
 ## Long Project Handoff
 
 For long-running game projects, this skill can maintain a project-local `CODEX_HANDOFF.md` so Codex can continue after context compression or a later session.
@@ -138,6 +153,7 @@ references/
   roles.md
   source-boundary.md
   templates.md
+  ui-ux-audit.md
   workflows.md
 ```
 

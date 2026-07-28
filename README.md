@@ -77,6 +77,21 @@
 - 地圖、關卡、戰鬥背景、tilemap、parallax、碰撞區走 map 工作流
 - 需要透明去背或 chroma key 的產圖，優先用純綠 `#00FF00` 背景；綠色會干擾主體或去背失敗時，才改用洋紅 `#FF00FF`
 
+## 手機遊戲 UI/UX 品質門檻
+
+`$gamestudio` 現在會把 UI 工作交給「資深手機遊戲 UI/UX Designer」視角，而不是只做表面美術。只要遇到 UI、HUD、選單、商店、背包、手機版介面、字太小、畫面太亂、按鈕難按、資訊量增加或發布前檢查，就必須載入 `references/ui-ux-audit.md`。
+
+審查會優先檢查：
+
+- 六吋手機上的字體、描邊、行距、背景干擾與中英日韓溢位
+- HUD 是否過載、重複，或能移到折疊與詳細頁面
+- 第一眼視覺焦點、按鈕觸控範圍、拇指可達性與誤觸風險
+- 色彩對比與強調色數量
+- 新玩家前 30 秒理解度、繼續遊玩的意願與 Google Play 負評風險
+- Godot 的 `Control`、`Container`、Anchor、Offset、Minimum Size 與 `Theme`
+
+任何新增功能都不得直接增加永久戰鬥 HUD 資訊；需要新增時，必須先提出整合、情境顯示、折疊或移往詳細頁的方案。完成審查後會輸出固定的 UI Score、優先級與發布前驗證結果。
+
 ## 長專案交接
 
 對於需要跨很多回合、很多 Phase、甚至經過上下文壓縮的長期遊戲專案，這個 skill 會建議維護專案根目錄的 `CODEX_HANDOFF.md`。
@@ -138,6 +153,7 @@ references/
   roles.md
   source-boundary.md
   templates.md
+  ui-ux-audit.md
   workflows.md
 ```
 
