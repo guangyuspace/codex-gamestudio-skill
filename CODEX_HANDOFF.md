@@ -7,9 +7,10 @@ Maintain and publish `gamestudio` as a practical end-to-end Codex game-productio
 ## Current Phase
 
 - Phase: Release / skill publication
-- Status: Comprehensive production upgrade implemented, validated, synced to the installed skill, and tracked in GitHub PR #1
+- Status: Comprehensive production upgrade implemented, validated, synced to the installed skill, and published to `main` through merged GitHub PR #1
 - Pull request: https://github.com/guangyuspace/codex-gamestudio-skill/pull/1
 - Core content commit: `36c4b76`
+- Merge commit: `4ef787854e912accdc1dc62497e86dfaed4bcab1`
 
 ## Latest Completed Work
 
