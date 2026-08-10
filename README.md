@@ -46,110 +46,117 @@
 有問題、想交流或想看更多進度，可以到 Threads 找我：[@sequence_decipher](https://www.threads.com/@sequence_decipher)
 <!-- showcase-end -->
 
+這是一個給 Codex 使用的端到端遊戲製作 Skill。它以資深跨職能遊戲團隊的品質門檻協助規劃、開發、測試、最佳化、發布與營運遊戲，同時維持最小可行修改、根因優先與可驗證交付。
 
-一個給 Codex 使用的遊戲開發 skill，讓 Codex 在規劃、製作、測試、打磨遊戲時，用「小型遊戲工作室」的方式思考。
+支援 Godot、Unity、Phaser、WebGL、手機與桌面遊戲，涵蓋垂直切片、玩法、戰鬥、關卡、任務、成長、經濟、Live Ops、分析、UI/HUD、無障礙、多語系、音效、美術資產、存檔、內購、效能、CI 與商店發布。
 
-它特別適合 Godot、Unity、Phaser、WebGL、2D 原型、玩法系統、UI/HUD、QA、遊戲手感與 Phase 規劃。
-
-新版整合了長專案工作規則：盡量在同一個對話完成目標、採用最小可行修改、每個重要階段維護 `CODEX_HANDOFF.md`，同一個錯誤多次修不好時先建立 `DEBUG_HANDOFF.md` 釐清根因。
+> 「大型遊戲團隊模式」代表高標準的跨職能審查，不代表本專案隸屬、受僱或獲任何遊戲公司背書，也不會複製專有流程、程式碼、美術或智慧財產。
 
 ## 它能做什麼
 
-啟用後，這個 skill 會讓 Codex 用多個遊戲開發角色一起判斷問題：
+啟用後，Codex 會依任務調用必要觀點，而不是把每個角色都套在每次回覆上：
 
-- 製作人：範圍、里程碑、風險、驗收標準
-- 資深遊戲設計：核心循環、設計支柱、玩家體驗
-- 遊戲設計：功能規格、數值調整、內容、玩家故事
-- 玩法工程：架構、遊戲系統、引擎整合
-- 遊戲手感工程：回饋、節奏、打磨、效能
-- 美術指導：視覺方向、風格、資產需求
-- 技術美術：Shader、粒子、燈光、最佳化
-- UI/UX：HUD、選單、可及性、響應式版面
-- QA：測試計畫、邊界案例、回歸風險、發布檢查
-- 市場分析：類型期待、競品、受眾定位
-- 數據分析：指標、遙測、平衡依據
+- 製作人：範圍、里程碑、風險、完成條件與交付證據
+- 創意／遊戲總監：玩家幻想、設計支柱、原創性與體驗取捨
+- 系統／戰鬥設計：核心循環、戰鬥節奏、反制、難度與數值模型
+- 關卡／任務設計：教學、測試、變化、精通、導航與節奏
+- 經濟／Live Ops：來源與消耗、成長曲線、商店、活動、實驗與回滾
+- 遊戲／平台／發布工程：狀態所有權、存檔、內購、效能、CI 與打包
+- Game Feel：輸入反應、回饋、鏡頭、動畫、音效與操作手感
+- UI/UX：HUD、選單、商店、背包、觸控、無障礙與多語系
+- 美術／技術美術／音效：視覺方向、資產規格、效能預算與音訊整合
+- QA／研究／分析／安全：測試矩陣、玩家觀察、遙測、隱私與濫用風險
 
-它不會真的在背景啟動多個 agent。它的用途是讓 Codex 在行動前，用更完整的遊戲開發流程選擇正確視角。
+它不會假裝啟動多個背景代理，而是讓同一個 Codex 依決策責任選擇最少且必要的專業視角。
 
-另外它也加入了遊戲素材路由規則：
+## 全面升級：大型遊戲製作品質門檻
 
-- 角色、怪物、道具、投射物、特效、動畫表走 sprite 工作流
-- 地圖、關卡、戰鬥背景、tilemap、parallax、碰撞區走 map 工作流
-- 需要透明去背或 chroma key 的產圖，優先用純綠 `#00FF00` 背景；綠色會干擾主體或去背失敗時，才改用洋紅 `#FF00FF`
+新版把「做出功能」提升為「提出可驗證的玩家結果並安全交付」：
+
+- `production-design.md`：MDA、設計支柱、核心循環、垂直切片、戰鬥、Boss、關卡、任務、成長、教學、難度與 Playtest
+- `engineering-quality.md`：架構與狀態所有權、存檔遷移、內購生命週期、多人連線、效能預算、測試、CI、發布、遙測與隱私
+- `economy-liveops.md`：經濟來源／消耗、獎勵、隨機性、付費倫理、商店、廣告、訂閱、漏斗、A/B 測試、Remote Config、活動與事故處理
+- `ui-ux-audit.md`：手機字體、HUD 資訊量、視覺層級、觸控、顏色、新手體驗、留存、商店評分風險與 Godot UI 結構
+
+每個階段都有門檻：Prototype 驗證核心樂趣，Vertical Slice 驗證完整製作品質，Production 控制內容成本，Alpha 達成功能完整，Beta 處理穩定度與上線風險，Release 要求可追溯產物，Live Ops 則必須具備監控、停用開關與回滾方式。
+
+公開資料只用來提煉可驗證原則；不複製第三方文字、程式碼或資產。完整來源、授權與使用邊界見 `NOTICE.md` 與 `references/source-boundary.md`。
 
 ## 手機遊戲 UI/UX 品質門檻
 
-`$gamestudio` 現在會把 UI 工作交給「資深手機遊戲 UI/UX Designer」視角，而不是只做表面美術。只要遇到 UI、HUD、選單、商店、背包、手機版介面、字太小、畫面太亂、按鈕難按、資訊量增加或發布前檢查，就必須載入 `references/ui-ux-audit.md`。
+`$gamestudio` 將 UI 視為留存與操作品質問題，不只是美術裝飾。遇到 UI、HUD、選單、商店、背包、手機版、小字、畫面雜亂、按鈕難按、新增常駐資訊或發布前審查時，必須載入 `references/ui-ux-audit.md`。
 
-審查會優先檢查：
+審查優先處理：
 
-- 六吋手機上的字體、描邊、行距、背景干擾與中英日韓溢位
-- HUD 是否過載、重複，或能移到折疊與詳細頁面
-- 第一眼視覺焦點、按鈕觸控範圍、拇指可達性與誤觸風險
-- 色彩對比與強調色數量
-- 新玩家前 30 秒理解度、繼續遊玩的意願與 Google Play 負評風險
-- Godot 的 `Control`、`Container`、Anchor、Offset、Minimum Size 與 `Theme`
+- 六吋手機上的字級、描邊、行距、背景干擾及中英日韓溢位
+- HUD 過載、重複資訊，以及可折疊、淡化或移至詳細頁的次要內容
+- 第一眼視覺層級、觸控目標、拇指可達範圍與誤觸風險
+- 對比、強調色數量、新手前 30 秒理解度與繼續遊玩的意願
+- Godot `Control`、`Container`、anchor、offset、minimum size 與 `Theme` 所有權
 
-任何新增功能都不得直接增加永久戰鬥 HUD 資訊；需要新增時，必須先提出整合、情境顯示、折疊或移往詳細頁的方案。完成審查後會輸出固定的 UI Score、優先級與發布前驗證結果。
+新增功能不得直接增加永久戰鬥 HUD；必須先提出整合、情境顯示、折疊或獨立詳細頁方案。審查結尾固定輸出 UI Score、P0-P4 優先序與發布驗證結果。
+
+## 資產工作流
+
+- 角色、生物、道具、投射物、特效與動畫表交給 sprite 工作流
+- 地圖、關卡、戰鬥背景、tilemap、視差場景與碰撞區交給 map 工作流
+- 需要去背或色鍵時，優先要求純綠 `#00FF00`；只有綠色與主體衝突或清理失敗時才改用洋紅 `#FF00FF`
+- 音效、BGM、loop、stinger、混音與引擎音訊匯流排交給 game-audio 工作流
 
 ## 長專案交接
 
-對於需要跨很多回合、很多 Phase、甚至經過上下文壓縮的長期遊戲專案，這個 skill 會建議維護專案根目錄的 `CODEX_HANDOFF.md`。
+長期專案、跨多階段任務、修 bug 或可能遇到上下文壓縮時，Skill 會建立或更新專案根目錄的 `CODEX_HANDOFF.md`。同一錯誤反覆修不好時，會先建立或更新 `DEBUG_HANDOFF.md`，整理現象、重現步驟、已失敗修法、根因假設與下一個驗證步驟；在根因獲得測試支持前停止繼續改碼。
 
-推薦專案規則：
+每次重要回覆會附上：
 
 ```text
-持續開發這個遊戲專案。
-每次完成重要任務後更新 CODEX_HANDOFF.md。
-每次重要回覆最後附上：
-
 【交接狀態】
 - CODEX_HANDOFF.md 是否已更新：
+- DEBUG_HANDOFF.md 是否已更新：
 - 本次修改檔案：
 - 測試結果：
 - 目前風險：
 - 下一個最安全任務：
 ```
 
-這對 Godot 專案很有用，尤其是有很多 Phase、場景、腳本、smoke test 和 QA 檢查時。
-
-## 重複錯誤排查
-
-如果同一個錯誤修了好幾次還沒有解決，這個 skill 會要求 Codex 暫停繼續亂改，先建立或更新 `DEBUG_HANDOFF.md`，記錄錯誤現象、重現步驟、已嘗試修法、失敗原因、根因假設與下一個驗證步驟。
-
 ## 安裝
 
-將這個資料夾複製到你的 Codex skills 目錄：
+將這個資料夾複製到 Codex Skills 目錄：
 
 ```powershell
 Copy-Item -Recurse -Force . "$env:USERPROFILE\.codex\skills\gamestudio"
 ```
 
-安裝後請重開 Codex。
+安裝後重新啟動 Codex，然後在訊息中明確使用 `$gamestudio`。
 
 ## 使用方式
 
 ```text
-$gamestudio 幫我規劃 Godot 遊戲的下一個 Phase。
+$gamestudio 幫我規劃並完成這個 Godot 遊戲的下一個可玩階段。
 ```
 
 ```text
-$gamestudio 用製作人、設計、工程、QA 的角度 review 這個 BattlePage 功能。
+$gamestudio 用資深跨職能遊戲團隊標準，審查這個版本的玩法、戰鬥、經濟、效能、存檔、內購、UI 與發布風險。
 ```
 
 ```text
-$gamestudio 實作下一個可玩的原型切片，並定義 QA 檢查。
+$gamestudio 檢查手機 HUD 的字體、資訊層級、按鈕與 Google Play 評分風險，並修正 P0 問題。
 ```
 
 ## 專案結構
 
 ```text
 SKILL.md
+agents/
+  openai.yaml
 references/
   asset-routing.md
+  economy-liveops.md
+  engineering-quality.md
   godot.md
   handoff-debug.md
   minimal-workflow.md
+  production-design.md
   roles.md
   source-boundary.md
   templates.md
@@ -159,17 +166,16 @@ references/
 
 ## 來源與致謝
 
-這個 Codex skill 主要受到以下專案啟發並改寫：
+此 Codex Skill 最初受以下專案啟發並重新設計：
 
 - https://github.com/pamirtuna/gamestudio-subagents
-
-另外也參考並整合了以下開源 skill 的工作流概念：
-
 - https://github.com/DietrichGebert/ponytail
 - https://github.com/0x0funky/agent-sprite-forge
 
-本 repo 沒有打包或執行上述專案的完整 runtime、scripts 或 assets；只是把遊戲工作室、最小可行修改、sprite/map 素材路由等規則整理成 Codex 可用的 `gamestudio` skill。詳細來源標示請見 `NOTICE.md`。
+本次升級另參考 Godot、Unity、Phaser、Android、Google Play、Apple、Xbox Accessibility、Firebase、PlayFab 的官方公開資料、MDA 論文，以及 GUT、GdUnit4、GameCI 等 MIT 開源專案的公開做法。
+
+本儲存庫不打包或執行上述專案的完整 runtime、script、文件或資產，只將可驗證的專業原則重新整理成 Codex 原生的 `gamestudio` Skill。詳細連結、授權與限制見 `NOTICE.md` 及 `references/source-boundary.md`。
 
 ## 授權
 
-MIT License。請見 `LICENSE`。
+MIT License，請見 `LICENSE`。

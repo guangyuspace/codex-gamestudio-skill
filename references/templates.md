@@ -1,93 +1,174 @@
 # Game Studio Templates
 
+Use only the smallest template needed. Delete empty sections instead of filling them with guesses.
+
+## Definition Of Ready
+
+```md
+# Ready: [Slice]
+
+- Player outcome:
+- Phase / pillar:
+- Scope:
+- Non-goals:
+- Owning files/systems:
+- Rules and edge cases:
+- Save/IAP/network/UI impact:
+- Acceptance evidence:
+- Risks / rollback:
+```
+
 ## Feature Brief
 
 ```md
-# Feature Brief: [Name]
+# Feature: [Name]
 
 ## Player Intent
-[What the player should experience.]
 
-## Scope
-- In:
-- Out:
+## Core Rules
 
-## Systems Touched
--
+## Player Flow
+
+## Feedback / UI / Audio
+
+## Data And Tuning
+
+## Failure / Recovery
 
 ## Acceptance Criteria
--
-
-## Risks
--
 
 ## Verification
--
 ```
 
-## Feature Specification
+## Vertical Slice Review
 
 ```md
-# Feature Specification: [Name]
+# Vertical Slice: [Name]
 
-## Overview
+- Representative player path:
+- Target quality surfaces:
+- Save/reload proof:
+- Target-device proof:
+- Content-authoring proof:
+- Known shortcuts:
+- Production cost:
+- Cut order:
+- Decision: KEEP / CHANGE / CUT / TEST
+- Next proof:
+```
 
-## User Stories
-- As a player, I want...
+## Game Design Review
 
-## Rules
--
+```md
+# Design Review: [System]
 
-## Data / Tuning
-| Field | Value | Notes |
-|---|---:|---|
+- Intended emotion/fantasy:
+- Mechanics:
+- Expected dynamics:
+- Observed dynamics:
+- Meaningful decisions:
+- Dominant/exploit risks:
+- Failure readability:
+- Accessibility/difficulty:
+- KEEP:
+- CHANGE:
+- CUT:
+- TEST:
+```
 
-## UI / Feedback
--
+## Economy Change
 
-## Technical Requirements
--
+```md
+# Economy Change: [Name]
 
-## Acceptance Criteria
--
+- Player value:
+- Source/sink affected:
+- Before/after rates:
+- Progression cohorts:
+- Worst-case/random path:
+- Inflation/starvation risk:
+- Grant/deduplication/save path:
+- Monetization trust risk:
+- Simulation/test:
+- Rollback:
+```
+
+## Experiment Brief
+
+```md
+# Experiment: [Name]
+
+- Player problem:
+- Hypothesis:
+- Control:
+- Treatment:
+- Eligible population / exclusions:
+- Assignment / mutual exclusion:
+- Primary metric:
+- Guardrails:
+- Exposure event validation:
+- Decision window:
+- Stop conditions:
+- Rollback owner:
+- Expiry date:
 ```
 
 ## QA Report
 
 ```md
-# QA Report: [Feature]
+# QA Report: [Feature / Build]
 
-## Build / Context
+## Build And Environment
 
 ## Tested Paths
--
 
 ## Findings
-- [Severity] [Issue] - [Repro] - [Expected]
+- [P0-P4] [Issue] - [Repro] - [Expected] - [Evidence]
 
-## Regression Risks
--
+## Regression Boundary
 
-## Release Readiness
-[Ready / Not ready / Ready with risks]
+## Untested Areas
+
+## Recommendation
+Ready / Ready with risks / Not ready
 ```
 
-## Phase Completion Report
+## Release Gate
 
 ```md
-# Phase [N] Completion
+# Release Gate: [Version / Artifact]
+
+- Source commit:
+- Package/application ID:
+- Version name/code:
+- Artifact path/hash:
+- Signature/package verification:
+- Fresh install / upgrade:
+- Save migration:
+- Purchase/restore/revoke:
+- Offline / suspend/resume:
+- Device / locale / accessibility:
+- Performance / thermal:
+- Privacy/data declarations:
+- Rollout / monitoring / stop conditions:
+- Rollback:
+- Decision: GO / GO WITH RISKS / NO-GO
+```
+
+## Phase Completion
+
+```md
+# Phase: [Name]
+
+## Gate Evidence
 
 ## Completed
--
 
-## Verified
--
+## Cut / Deferred
 
 ## Known Risks
--
 
-## Recommended Next Phase
--
+## Next Safest Slice
 ```
 
 ## Long Project Handoff
@@ -102,20 +183,16 @@
 - Status:
 
 ## Latest Completed Work
--
 
 ## Important Modified Files
--
 
 ## Verification
-- Command:
+- Command / evidence:
 - Result:
 
-## Known Risks
--
+## Known Risks / Untested Areas
 
 ## Next Safest Task
--
 ```
 
 ## Debug Handoff
@@ -127,15 +204,15 @@
 
 ## 最小重現步驟
 
-## 目前錯誤訊息 / log
+## 目前錯誤訊息 / Log
 
-## 已嘗試修法
+## 已嘗試修法與證據
 
 ## 失敗原因
 
 ## 根因假設
 
-## 下一個驗證步驟
+## 下一個可否證驗證步驟
 
 ## 不准再重複的修法
 ```
@@ -145,10 +222,11 @@
 ```text
 【交接狀態】
 - CODEX_HANDOFF.md 是否已更新：
+- DEBUG_HANDOFF.md 是否已更新：
 - 本次修改檔案：
 - 測試結果：
 - 目前風險：
 - 下一個最安全任務：
 ```
 
-When a repeated bug triggers `DEBUG_HANDOFF.md`, also state whether it was updated in the normal response text.
+If either handoff file was not updated, state why.
