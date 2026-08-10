@@ -1,12 +1,10 @@
 # Handoff And Debug Protocols
 
-Use this reference for long-running game work, context compaction, overnight work, or repeated unresolved defects.
+Load this reference for long-running work, context compaction, overnight execution, cross-chat continuation, or repeated unresolved defects.
 
 ## CODEX_HANDOFF.md
 
-Create or update `CODEX_HANDOFF.md` in the project root when the work needs continuity across turns, phases, or chats.
-
-Keep it current and short:
+Create or update `CODEX_HANDOFF.md` in the project root when continuity matters. Keep only current state:
 
 ```md
 # CODEX_HANDOFF
@@ -18,38 +16,23 @@ Keep it current and short:
 - Status:
 
 ## Latest Completed Work
--
 
 ## Important Modified Files
--
 
 ## Verification
-- Command:
+- Command / evidence:
 - Result:
 
-## Known Risks
--
+## Known Risks / Untested Areas
 
 ## Next Safest Task
--
 ```
 
-End substantial responses with:
-
-```text
-【交接狀態】
-- CODEX_HANDOFF.md 是否已更新：
-- 本次修改檔案：
-- 測試結果：
-- 目前風險：
-- 下一個最安全任務：
-```
+Do not turn the handoff into a changelog. Replace stale next steps and verification with the latest proven state.
 
 ## DEBUG_HANDOFF.md
 
-If the same error has survived repeated fixes, create or update `DEBUG_HANDOFF.md` before further code edits.
-
-Use this structure:
+Create or update `DEBUG_HANDOFF.md` before more code edits when the same error or hypothesis has survived repeated attempts.
 
 ```md
 # DEBUG_HANDOFF
@@ -58,34 +41,50 @@ Use this structure:
 
 ## 最小重現步驟
 
-## 目前錯誤訊息 / log
+## 目前錯誤訊息 / Log
 
-## 已嘗試修法
+## 已嘗試修法與證據
 
 ## 失敗原因
 
 ## 根因假設
 
-## 下一個驗證步驟
+## 下一個可否證驗證步驟
 
 ## 不准再重複的修法
 ```
 
 ## Debug Stop Rule
 
-- Before editing, state the current root-cause hypothesis.
-- Before fixing, define the smallest test, command, log, scene, or repro that can disprove the hypothesis.
-- After editing, run that check.
-- If the hypothesis fails twice, stop and update `DEBUG_HANDOFF.md` instead of trying another similar fix.
-- Do not repeat fixes listed under `不准再重複的修法`.
-- Do not start a broad refactor while the root cause is unproven.
+1. Read existing debug notes and do not repeat a failed route.
+2. State one falsifiable root-cause hypothesis before editing.
+3. Define the smallest log, command, scene, save, request, or repro that could disprove it.
+4. Change the fewest owning files.
+5. Rerun the same evidence after the change.
+6. If the same hypothesis fails twice, stop that route and update `DEBUG_HANDOFF.md`.
+7. Do not begin a broad refactor while the root cause is unproven.
+
+An uncertain or difficult bug is not automatically blocked. Mark blocked only when required evidence or authority cannot be obtained after safe alternatives are exhausted.
 
 ## Overnight Or Long Runs
 
-When the user asks Codex to continue while they are away:
+- Work in reviewable slices.
+- Verify each meaningful slice before continuing.
+- Keep the repository recoverable and avoid destructive cleanup.
+- Update `CODEX_HANDOFF.md` after each completed phase.
+- Update `DEBUG_HANDOFF.md` when the repeated-bug rule triggers.
+- Stop rather than guessing through purchases, production services, secrets, destructive migration, or ambiguous releases.
 
-- keep changes incremental
-- run checks after each meaningful slice
-- update `CODEX_HANDOFF.md` after each completed slice
-- update `DEBUG_HANDOFF.md` when a repeated blocker appears
-- leave the repo in a reviewable state
+## Required Response Block
+
+```text
+【交接狀態】
+- CODEX_HANDOFF.md 是否已更新：
+- DEBUG_HANDOFF.md 是否已更新：
+- 本次修改檔案：
+- 測試結果：
+- 目前風險：
+- 下一個最安全任務：
+```
+
+If either handoff file was not updated, state why.

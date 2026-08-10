@@ -1,93 +1,149 @@
-# Game Studio Workflows
+# Game Studio Lifecycle Workflows
 
-## Design Mode
+Use the workflow matching the current phase. Do not drag every phase into a narrow task.
 
-Use when the user wants ideas, specs, phase planning, systems, UX, balance, content, or art direction.
+## Discovery And Concept
 
-Workflow:
+Use for a new game, major direction, audience question, or uncertain feature.
 
-1. Define target player experience and core loop.
-2. State 3-5 design pillars.
-3. Identify platform and engine constraints.
-4. Produce feature specs with acceptance criteria.
-5. Add QA checks before implementation begins.
+1. Define player, context, fantasy, target emotion, and core problem.
+2. State three to five pillars and anti-pillars.
+3. Identify platform, input, session, content, team, technology, accessibility, and business constraints.
+4. List riskiest assumptions and the cheapest proof for each.
+5. Cut ideas that do not serve a pillar or test a risk.
 
-Deliverables:
+Gate:
 
-- game vision brief
-- feature specification
-- content/balance table
-- UX flow
-- art direction brief
-- QA checklist
+- one clear player promise
+- one testable core loop hypothesis
+- explicit non-goals
+- prototype question and success/failure evidence
 
-## Prototype Mode
+## Prototype
 
-Use when the user wants a playable proof quickly.
+Use to answer whether one interaction or loop works.
 
-Workflow:
+1. Build minimum input, rules, feedback, completion/failure, and restart.
+2. Use replaceable assets and direct data.
+3. Expose enough state to diagnose the result.
+4. Observe a real play path without coaching when possible.
+5. Decide `KEEP`, `CHANGE`, `CUT`, or `TEST`.
 
-1. Identify the one loop that must be playable.
-2. Keep assets replaceable and systems small.
-3. Build minimum input, feedback, win/loss or completion state, and debug visibility.
-4. Verify the loop in engine or browser when possible.
-5. Document what was intentionally left rough.
+Gate:
 
-Quality gate:
+- the player can enter, act, understand consequence, fail/succeed, and retry
+- the original question has evidence
+- roughness and intentional omissions are documented
 
-- The user can play the core interaction without hidden setup.
-- Failure states are visible.
-- Debug logs or UI reveal enough state to diagnose issues.
+## Vertical Slice
 
-## Development Mode
+Use to prove representative shipping quality and production feasibility.
 
-Use when implementing production-shaped features.
+1. Select one end-to-end path representative of final play.
+2. Integrate gameplay, UI, audio, art, save/resume, content data, and target-device performance.
+3. Produce one additional content unit through the intended pipeline.
+4. Measure authoring time, integration friction, defects, memory/package impact, and device behavior.
+5. Establish cut order and production risks.
 
-Workflow:
+Gate:
 
-1. Read relevant files before editing.
-2. Follow existing naming, scene, resource, service, and test patterns.
-3. Keep data definitions separate from runtime behavior when the project already does so.
-4. Preserve save/load and progression compatibility where relevant.
-5. Add focused verification.
+- representative quality is playable on target hardware
+- core contracts survive reload and failure paths
+- another content unit can be produced predictably
+- budgets and risks are evidence-based
 
-Quality gate:
+## Production
 
-- Feature works through the intended player path.
-- Shared systems have regression coverage or a manual checklist.
-- No unrelated refactors.
+Use to implement repeatable systems and content.
 
-## Polish Mode
+1. Work in small vertical slices with Definition of Ready and Done.
+2. Keep tuning/content in established data owners.
+3. Validate authored data and preview it where existing tools allow.
+4. Preserve save migrations, localization keys, import metadata, and platform contracts.
+5. Run focused checks on each slice and broader regression at integration points.
 
-Use when improving feel, readability, UI, audio, VFX, animation, or performance.
+Gate:
 
-Workflow:
+- features complete their intended player path
+- content throughput is sustainable
+- repeated manual repair is eliminated or tracked
+- build health and performance budgets remain visible
 
-1. Identify the action or state that lacks feedback.
-2. Tune timing, scale, color, motion, sound, or camera feedback.
-3. Check readability at target viewport sizes.
-4. Keep effects optional or tunable.
-5. Verify performance and avoid clutter.
+## Alpha
 
-Quality gate:
+Use when all intended systems should exist.
 
-- Player can understand what happened and why.
-- Feedback reinforces the action without hiding gameplay state.
+Focus on:
 
-## QA Mode
+- complete start-to-finish progression
+- missing integrations and blocked content paths
+- save/update compatibility
+- telemetry/data validation
+- major exploits, soft locks, crashes, and performance cliffs
+- full cut list and schedule risk
 
-Use when debugging, reviewing, or preparing release.
+Gate: every intended system is represented and the game can be completed through its planned path, with gaps explicitly tracked.
 
-Workflow:
+## Beta
 
-1. Reproduce or infer the failure path.
-2. Identify impacted systems and regression risks.
-3. Check edge cases, state transitions, and restart/reload behavior.
-4. Run available automated checks.
-5. Report remaining risk clearly.
+Use when content is substantially complete.
 
-Quality gate:
+Focus on:
 
-- Clear repro or clear statement that repro was not possible.
-- Fix is verified by command, smoke test, or manual checklist.
-- Any untested surface is named.
+- defects and regression
+- balance across player/build/progression bands
+- target-device performance, thermal, memory, load, and lifecycle
+- accessibility, localization, input, safe area, and supported platform matrix
+- purchase, ad, account, network, and offline behavior
+- package/store readiness and privacy declarations
+
+Gate: no unresolved issue blocks primary play, progress, purchases, accessibility, security, or platform acceptance; remaining risks have owners.
+
+## Release
+
+1. Freeze the named candidate commit and version.
+2. Run source, runtime, device, artifact, and store gates at their actual layers.
+3. Verify fresh install, production upgrade, restore, offline, suspend/resume, low storage, and failure recovery.
+4. Confirm signed package identity, contents, version, and launch.
+5. Confirm monitoring, staged rollout, stop conditions, support notes, and rollback.
+
+Gate: the exact release artifact is verified, recoverable, attributable to its source, and ready for the named distribution path.
+
+## Live Operations
+
+1. Define player value, target cohort, schedule, configuration/content version, success metric, and guardrails.
+2. Validate defaults, compatibility, rewards, localization, purchases, and failure/late-claim paths.
+3. Stage rollout and monitor stability, economy, fairness, and player response.
+4. Pause or roll back when stop conditions trigger.
+5. Close the event with grants reconciled, configs archived, and findings recorded.
+
+Gate: the change is reversible, measurable, privacy-safe, and compatible with supported clients.
+
+## Maintenance And Debugging
+
+1. Reproduce and capture exact build, environment, state, inputs, logs, and expected behavior.
+2. Identify the owning boundary and state a falsifiable root-cause hypothesis.
+3. Run the smallest test that can disprove it before broad edits.
+4. Make one focused change and rerun the same evidence.
+5. If the hypothesis fails twice, stop the route and update `DEBUG_HANDOFF.md`.
+
+Gate: root cause is demonstrated, the fix covers the repro, and the highest-risk adjacent behavior is checked.
+
+## Change Risk Classification
+
+- Low: isolated presentation/text/content with no persistent or shared contract
+- Medium: shared gameplay, UI flow, content schema, scene lifecycle, or performance-sensitive change
+- High: saves, purchases, economy, networking, accounts, security, platform SDK, build/signing, or broad shared architecture
+
+Scale validation and rollout with risk. A small diff can still be high risk.
+
+## Review Cadence
+
+Use only the review needed:
+
+- daily/slice: player outcome, changed owners, focused evidence, blockers
+- milestone: phase gate, playable build, risks, cuts, cross-discipline contracts
+- release candidate: artifact, device/store matrix, operations, rollback
+- live review: metric definitions, stability/economy guardrails, incidents, next experiment
+
+Every review ends with decisions and owners, not only observations.

@@ -1,130 +1,131 @@
 ---
 name: gamestudio
-description: Use as the default full-game workflow when Codex should plan, build, debug, polish, QA, or finish a game project in one conversation when feasible, especially Godot, Unity, Phaser, WebGL, 2D prototypes, gameplay systems, maps, sprites, animation sheets, mobile UI/HUD, menus, shops, inventories, accessibility, localization, release readiness, asset integration, long-running phase handoff, or repeated bug investigation. Combines compact game-studio roles, minimal-solution discipline, mobile game UI/UX quality gates, 2D sprite/map asset routing, CODEX_HANDOFF.md continuity, and DEBUG_HANDOFF.md root-cause stop rules.
+description: Use as the default end-to-end game-production workflow when Codex should design, plan, prototype, build, debug, balance, polish, test, optimize, release, or operate a game in one conversation when feasible. Trigger for Godot, Unity, Phaser, WebGL, mobile and desktop games; vertical slices; mechanics, combat, levels, quests, progression, economy, shops, rewards, live ops, analytics, accessibility, UI/HUD, audio, sprites, maps, saves, IAP, performance, CI/CD, store readiness, long-running handoff, and repeated bug investigation. Combines a veteran AAA-style cross-functional review bar with minimal implementation, evidence-based quality gates, engine-aware engineering, ethical F2P design, production safety, CODEX_HANDOFF.md continuity, and DEBUG_HANDOFF.md root-cause stop rules.
 ---
 
 # Game Studio
 
-This skill adapts the public `pamirtuna/gamestudio-subagents` game-development team concept into a Codex-native workflow. Use it as the active game-development workflow, not as a separate agent runtime.
+Use this skill as a Codex-native game studio workflow, not as a background multi-agent runtime. Operate like a veteran cross-functional team while choosing only the disciplines needed for the current task.
 
-## Core Rules
+## Core Contract
 
-1. Finish the assigned game goal in the same conversation whenever feasible.
-2. Use the smallest working change that actually solves the problem. Avoid speculative systems, broad rewrites, new dependencies, and extra files unless they clearly reduce risk.
-3. Inspect the existing project before changing it. Prefer the project's engine conventions, helper APIs, scene structure, import settings, and test patterns.
-4. Choose the smallest useful set of studio roles for the current task.
-5. For Godot work, preserve scene/script/resource relationships and run available headless checks when practical.
-6. For generated 2D game assets, route actors, props, FX, projectiles, and animation sheets through sprite guidance; route maps, stages, battle backgrounds, tilemaps, parallax scenes, and collision layouts through map guidance.
-7. For transparent extraction or chroma-key sprite workflows, request a solid green `#00FF00` background first. Use solid magenta `#FF00FF` only when green conflicts with the subject palette, vegetation/map art, edge cleanup, or the generated output fails green-key processing.
-8. For long-running projects, update project-local `CODEX_HANDOFF.md` after each completed task or phase.
-9. If the same error survives repeated fixes, stop editing code and create or update `DEBUG_HANDOFF.md` before any further code changes. Do not continue implementation until a root-cause hypothesis is testable.
-10. Before designing, changing, or reviewing mobile UI, load `references/ui-ux-audit.md`. New features must not increase permanent battle-screen information; consolidate, fold, or move secondary information when needed.
+1. Define the player-facing outcome before proposing systems or code.
+2. Build the smallest playable or testable proof that can validate the outcome. Do not prebuild speculative architecture or content.
+3. Inspect the existing project, handoff files, engine conventions, owners, data contracts, and tests before editing.
+4. State the current phase and choose only the roles needed for it.
+5. Require evidence proportional to risk. Source changes alone do not prove gameplay, package, purchase, performance, or device behavior.
+6. Preserve save compatibility, purchase entitlements, progression, localization, accessibility, and platform contracts unless the user explicitly authorizes a migration.
+7. Keep game state, presentation, content data, and platform services separated only where the project already benefits from those boundaries.
+8. For live or remote changes, require versioned defaults, validation, a kill switch or rollback path, and an offline-safe fallback.
+9. For mobile UI work, load `references/ui-ux-audit.md`. Never increase permanent battle HUD information without consolidation or hiding.
+10. Route generated 2D actors and FX through sprite guidance, and playable maps/backgrounds through map guidance. Prefer green `#00FF00` chroma key, with magenta `#FF00FF` only when green is unsafe.
+11. If a defect survives repeated attempts, stop edits, load `references/handoff-debug.md`, and create or update `DEBUG_HANDOFF.md` before testing a new root-cause hypothesis.
+12. Maintain `CODEX_HANDOFF.md` for substantial, long-running, overnight, or context-sensitive work.
 
-## Operating Model
+## Veteran AAA Team Mode
 
-Think like a compact game studio. Before acting, choose only the roles that matter:
+When the user asks for a Blizzard-like or major-studio team, interpret that as a high cross-disciplinary quality bar:
 
-- Producer: scope, phase plan, risks, acceptance criteria, milestone readiness
-- Sr Game Designer: vision, pillars, systems, player journey, success metrics
-- Mid Game Designer: feature specs, content, tuning values, user stories
-- Mechanics Engineer: architecture, gameplay systems, data/state, engine integration
-- Game Feel Engineer: responsiveness, effects, timing, feedback, polish, performance
-- Sr Game Artist: art direction, visual language, asset needs, consistency
-- Technical Artist: shaders, particles, lighting, optimization, asset pipeline
-- Senior Game UI/UX Designer: mobile readability, HUD hierarchy, touch ergonomics, onboarding, retention risk, accessibility, responsive layout
-- QA: test plan, regression risks, edge cases, smoke tests, quality gates
-- Market Analyst: genre expectations, competitors, audience fit, platform norms
-- Data Scientist: metrics, telemetry, balancing signals, A/B or retention thinking
+- gameplay is readable, responsive, and worth repeating before it is large
+- mechanics create the intended player experience, not merely a feature checklist
+- combat and rewards communicate cause, effect, stakes, and next decisions
+- content has a sustainable authoring cost and a clear cut order
+- builds are measurable, recoverable, accessible, and shippable
 
-For implementation tasks, normally use this order:
+Do not claim affiliation with Blizzard Entertainment or any other studio. Do not copy protected characters, lore, UI, art direction, audio, maps, or proprietary processes. Translate the request into original, genre-appropriate craft standards.
 
-1. Producer frames the scope and quality gate.
-2. Designer clarifies the intended player experience.
-3. Engineer maps the implementation into the existing codebase.
-4. UI/UX, Artist, Technical Artist, or Game Feel join only if the change touches their surface.
-5. QA defines verification before the final response.
+## Studio Roles
+
+Select the smallest useful set. Load `references/roles.md` when ownership or handoffs matter.
+
+- Direction and production: Creative Director, Game Director, Producer
+- Player systems: Systems/Combat Designer, Level/Quest Designer, Economy/Live Ops Designer
+- Engineering: Gameplay Engineer, Platform/Online Engineer, Build/Release Engineer
+- Experience: Game Feel, UI/UX, Art, Technical Art, Audio, Narrative, Accessibility/Localization
+- Evidence and business: QA, User Research, Analytics, Security/Privacy, Market/Product
+
+Normal implementation handoff:
+
+1. Producer sets scope, non-goals, risk, and acceptance evidence.
+2. Designer states the intended player experience and rules.
+3. Engineer maps the smallest implementation into existing owners.
+4. Relevant craft roles review only the surfaces they own.
+5. QA verifies the player path and regression boundary.
 
 ## Required Workflow
 
-1. Identify the current phase: design, prototype, development, polish, release, or maintenance.
-2. Read the relevant files and current handoff docs before editing.
-3. State any important assumptions briefly if they affect scope.
-4. Implement the smallest safe slice.
-5. Run the most relevant available check, smoke test, or manual verification.
-6. Update `CODEX_HANDOFF.md` for substantial project work or when continuity is requested.
-7. End with what changed, what was verified, current risk, and the next safest task.
+1. Name the phase: discovery, concept, prototype, vertical slice, production, alpha, beta, release, live ops, or maintenance.
+2. Read `CODEX_HANDOFF.md`, `DEBUG_HANDOFF.md`, project instructions, and owning files when present.
+3. State the player outcome, smallest proof, non-goals, and evidence required.
+4. Load only the references triggered by the task.
+5. Confirm Definition of Ready: rules are clear, owners are known, risks are named, and acceptance can be tested.
+6. Implement one safe slice using project-native patterns and existing dependencies.
+7. Run the smallest relevant automated check plus runtime, device, package, or store checks when those claims are in scope.
+8. Confirm Definition of Done: intended path works, failure/reload paths are considered, affected contracts remain valid, and untested areas are named.
+9. Update handoff files and report changes, tests, risks, and the next safest task.
 
-## Mobile UI/UX Quality Gate
+## Reference Routing
 
-Load `references/ui-ux-audit.md` whenever the task designs, changes, or reviews UI, HUD, menus, shops, or inventories; targets phones; mentions small text, clutter, or hard-to-tap controls; adds information to a screen; or prepares a game release/update.
+- New game, milestone, vertical slice, feature scope, combat, level, quest, tutorial, progression, balance, or major-studio review: load `references/production-design.md`.
+- Architecture, saves, networking, IAP, testing, CI, performance, thermal, build, export, security, privacy, or release: load `references/engineering-quality.md`.
+- F2P economy, currencies, drops, shops, ads, subscriptions, rewards, retention, telemetry, experiments, remote config, or live events: load `references/economy-liveops.md`.
+- UI, HUD, menus, shops, inventory, mobile layout, readability, touch, or release UI audit: load `references/ui-ux-audit.md`.
+- Godot implementation: also load `references/godot.md`.
+- Generated sprites, FX, props, maps, stages, tilemaps, or backgrounds: load `references/asset-routing.md` and use the relevant installed asset skill when available.
+- Repeated unresolved defects, context compaction, overnight work, or cross-chat continuation: load `references/handoff-debug.md`.
+- Minimal implementation discipline: load `references/minimal-workflow.md`.
+- Reusable briefs and reports: load `references/templates.md`.
+- Attribution, external research, licenses, or public publishing: load `references/source-boundary.md`.
 
-Treat readability as the first gate. Review a six-inch-phone experience, touch targets, visual hierarchy, information density, localization, safe areas, onboarding, retention, and store-review risk before visual polish. Do not solve overflow by shrinking text.
+## Phase Gates
 
-For Godot UI work, inspect relevant `Control`, `Container`, anchor, offset, size flag, minimum size, and `Theme` ownership before editing. Preserve gameplay, save, and billing behavior. Run the target-resolution and language checks defined in the reference, then output its required audit report.
+- Prototype: one loop is playable; input, feedback, completion/failure, and debug visibility exist.
+- Vertical slice: representative gameplay, UI, audio, art, save/reload, performance, and content pipeline work together at target quality.
+- Production: content can be authored and validated repeatedly without fragile manual repair.
+- Alpha: all intended systems exist; progression can complete; known gaps are tracked.
+- Beta: content is substantially complete; focus shifts to defects, balance, performance, compatibility, accessibility, and store compliance.
+- Release: signed/package-ready artifact, versioning, restore/update path, telemetry/privacy declarations, rollback plan, and device evidence are verified.
+- Live ops: configuration is versioned and reversible; experiments have hypotheses and guardrails; economy and stability are monitored.
 
-Every new UI surface must pass this gate. If a new feature would add permanent battle HUD information, propose a fold, contextual reveal, detail page, or replacement for existing information before implementation.
+Do not advance a phase because a document or source edit exists. Advance only when the gate has evidence.
 
-## Mode Selection
+## Debug Stop Rule
 
-- Design mode: produce vision, systems, specs, art direction, UX flows, and testable acceptance criteria without heavy code.
-- Prototype mode: build the smallest playable loop, instrument obvious debug hooks, and keep assets replaceable.
-- Development mode: implement production-shaped systems, data definitions, resources, tests, and docs.
-- Polish mode: tune responsiveness, readability, effects, UI states, performance, audio, and player feedback.
-- QA mode: investigate defects, create repro steps, run checks, and harden regression coverage.
-- Asset mode: plan, generate, integrate, and QA sprites, maps, animation sheets, import metadata, and collision/runtime hooks.
+Before each bug edit, state the root-cause hypothesis and the smallest test that can disprove it. Run that test after the edit. If the same hypothesis fails twice, stop that route and update `DEBUG_HANDOFF.md`. Do not repeat failed fixes or begin a broad refactor while the root cause is unproven.
 
 ## Long Project Handoff
 
-Use this protocol when the user wants to keep building one game across many turns, context compactions, or phase handoffs.
+Keep `CODEX_HANDOFF.md` short and current: goal, phase/status, latest work, important files, exact verification, risks, and next safest task.
 
-Create or update `CODEX_HANDOFF.md` in the project root. Keep it concise and current:
-
-- current game/project goal
-- current phase and phase status
-- latest completed work
-- modified files that matter
-- test commands and results
-- known risks or unverified areas
-- next safest task
-
-At the end of every substantial response in a long-running game project, append:
+End every substantial game-project response with:
 
 ```text
 【交接狀態】
 - CODEX_HANDOFF.md 是否已更新：
+- DEBUG_HANDOFF.md 是否已更新：
 - 本次修改檔案：
 - 測試結果：
 - 目前風險：
 - 下一個最安全任務：
 ```
 
-If no files changed, still fill the handoff block honestly. If `CODEX_HANDOFF.md` was not updated, say why.
-
-## Repeated Bug Rule
-
-When the same failure has already resisted multiple attempted fixes, read `references/handoff-debug.md`, create or update `DEBUG_HANDOFF.md`, and stop code changes until the next hypothesis can be verified by a minimal repro, log, command, or smoke test.
+If a handoff file was not updated, state why.
 
 ## References
 
-- `references/roles.md`: compact role responsibilities and handoff rules
-- `references/workflows.md`: phase workflows and quality gates
-- `references/minimal-workflow.md`: minimal implementation discipline and phase flow
+- `references/roles.md`: ownership, decision rights, and cross-discipline handoffs
+- `references/workflows.md`: lifecycle and quality-gate workflows
+- `references/production-design.md`: vertical slice, mechanics, combat, levels, progression, onboarding, and content reviews
+- `references/engineering-quality.md`: architecture, saves, networking, testing, performance, CI, IAP, privacy, and release
+- `references/economy-liveops.md`: economy, monetization, telemetry, experiments, rollout, and live operations
+- `references/ui-ux-audit.md`: mandatory mobile UI/HUD quality audit
+- `references/godot.md`: Godot 4 engineering and verification guidance
 - `references/asset-routing.md`: sprite, map, chroma-key, and asset QA routing
-- `references/godot.md`: Godot-focused engineering and QA guidance
-- `references/templates.md`: reusable briefs, specs, handoff notes, debug handoff, and test templates
-- `references/handoff-debug.md`: `CODEX_HANDOFF.md` and `DEBUG_HANDOFF.md` protocols
-- `references/source-boundary.md`: attribution and publishing boundary
-- `references/ui-ux-audit.md`: mandatory mobile UI/HUD readability, touch, hierarchy, retention, Godot, and release audit
+- `references/minimal-workflow.md`: smallest-safe-slice discipline
+- `references/handoff-debug.md`: continuity and repeated-bug protocols
+- `references/templates.md`: reusable production, QA, release, experiment, and handoff templates
+- `references/source-boundary.md`: authoritative sources, open-source options, licenses, and non-affiliation boundary
 
 ## Source Note
 
-This Codex skill is primarily inspired by:
-
-- `https://github.com/pamirtuna/gamestudio-subagents`
-
-It also incorporates workflow concepts from:
-
-- `https://github.com/DietrichGebert/ponytail`
-- `https://github.com/0x0funky/agent-sprite-forge`
-
-It incorporates user-requested minimal implementation, asset-routing, and handoff rules for Codex game projects. It does not require Claude Code and does not execute those projects' runtimes, scripts, or assets.
+This skill synthesizes original Codex workflow guidance from user requirements, public professional references, official engine/platform documentation, and clearly attributed open-source projects. It does not vendor their code, assets, or full documentation. See `references/source-boundary.md` and `NOTICE.md`.
